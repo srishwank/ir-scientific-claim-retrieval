@@ -1,0 +1,10 @@
+{
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.9
+  },
+  "weight_zero_shot": 0.75,
+  "weight_tuned": 0.75,
+  "rerank_candidates": 10,
+  "rerank_alpha": 0.3
+}

@@ -1,0 +1,8 @@
+data/*
+!data/.gitkeep
+artifacts/dense_finetuned/
+artifacts/reranker_finetuned/
+artifacts/hard_negatives.pkl
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
