@@ -66,18 +66,25 @@ This project used the following parts of the course. For sparse retrieval we imp
 
 ## 5. How to run
 
-Using the saved weights (skips training): download `dense_reranker_finetuned.zip` from the [Releases page](https://github.com/srishwank/ir-scientific-claim-retrieval/releases/tag/v1.0), unzip it, and move the two folders inside the extracted dense_reranker_finetuned/ folder, dense_finetuned and reranker_finetuned, into artifacts/. The final layout should be artifacts/dense_finetuned/ and artifacts/reranker_finetuned/. The notebook detects them and skips training.
+**Data.** The five data files come from the [course drive folder](https://drive.google.com/drive/folders/1ax7YegmabfTFYSUCUcmk3T76oINqOijA) and are not stored in this repository. Download `subtask4b_collection_data.pkl` and the four `subtask4b_query_tweets_*.tsv` files first.
 
-A GPU is needed for the training sections (Kaggle or Colab T4 is enough). The five data files come from the course drive folder (https://drive.google.com/drive/folders/1ax7YegmabfTFYSUCUcmk3T76oINqOijA) and are not stored in this repository. Download them from there first.
+**Hardware.** A GPU is needed to train (Kaggle or Colab T4 is enough). A full run with training took about 67 minutes on a Kaggle GPU (Python 3.13 environment).
 
-**Kaggle**
-1. Download the five data files from the [course drive folder](https://drive.google.com/drive/folders/1ax7YegmabfTFYSUCUcmk3T76oINqOijA) and create a private Kaggle dataset with them: `subtask4b_collection_data.pkl` and the four `subtask4b_query_tweets_*.tsv` files.
+**Option A: use our saved weights (skips training).**
+1. Download `dense_reranker_finetuned.zip` from the [Releases page](https://github.com/srishwank/ir-scientific-claim-retrieval/releases/tag/v1.0) and unzip it.
+2. Move the two folders `dense_finetuned` and `reranker_finetuned` into an `artifacts` folder next to the notebook, so the layout is `artifacts/dense_finetuned/` and `artifacts/reranker_finetuned/`.
+3. Run the notebook as in Option B. It detects the two folders and skips the training cells, so the results should match this README up to tiny GPU rounding differences.
+
+**Option B: train from scratch.**
+
+*Kaggle*
+1. Create a private Kaggle dataset with the five data files.
 2. Create a notebook, import `subtask4b_retrieval.ipynb` (File, Import Notebook), add the dataset as an input, set the accelerator to GPU and turn Internet on.
 3. Use Save Version, Save & Run All (Commit) to run everything on Kaggle's servers, then download `predictions/test_predictions.tsv` and `results.md` from the Output tab.
 
-**Colab or local**
+*Colab or local*
 1. `pip install -r requirements.txt` (or run the first cell of the notebook).
-2. Download the five data files from the [course drive folder](https://drive.google.com/drive/folders/1ax7YegmabfTFYSUCUcmk3T76oINqOijA) and put them in a folder called `data` next to the notebook.
+2. Put the five data files in a folder called `data` next to the notebook.
 3. Run all cells in order.
 
 The notebook writes `predictions/dev_predictions.tsv` and `predictions/test_predictions.tsv`. Section 6 saves the official scorer as `evaluate_4b.py` and runs it on both files. To score by hand:
