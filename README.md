@@ -66,7 +66,7 @@ This project used the following parts of the course. For sparse retrieval we imp
 
 ## 5. How to run
 
-Using the saved weights (skips training): download `dense_reranker_finetuned.zip` from the Releases page, unzip it, and move the two folders inside the extracted model_weights/ folder, dense_finetuned and reranker_finetuned, into artifacts/. The final layout should be artifacts/dense_finetuned/ and artifacts/reranker_finetuned/. The notebook detects them and skips training.
+Using the saved weights (skips training): download `dense_reranker_finetuned.zip` from the Releases page, unzip it, and move the two folders inside the extracted dense_reranker_finetuned/ folder, dense_finetuned and reranker_finetuned, into artifacts/. The final layout should be artifacts/dense_finetuned/ and artifacts/reranker_finetuned/. The notebook detects them and skips training.
 
 A GPU is needed for the training sections (Kaggle or Colab T4 is enough). The five data files come from the course drive folder (https://drive.google.com/drive/folders/1ax7YegmabfTFYSUCUcmk3T76oINqOijA) and are not stored in this repository. Download them from there first.
 
